@@ -10,7 +10,7 @@ EWTLB is a single-page, multi-section digital museum experience showcasing civil
 
 - Semantic HTML5
 - Custom CSS3 (CSS Grid, Flexbox, custom properties, `clamp()`, `prefers-reduced-motion`)
-- Vanilla JavaScript (ES5-compatible IIFEs, modern browser compatible)
+- Vanilla JavaScript using IIFEs (modern browser compatible)
 - Inline SVG icons and original CSS/SVG placeholder illustrations
 
 ## Core requirements demonstrated
@@ -45,4 +45,5 @@ ewtlb-digital-museum/
 │   ├── images/
 │   └── icons/
 ├── README.md
-└── ASSET_CREDITS.md```
+└── ASSET_CREDITS.md
+```
