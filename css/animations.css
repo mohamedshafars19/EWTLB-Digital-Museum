@@ -1,0 +1,47 @@
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+[data-animate] {
+    opacity: 0;
+}
+
+[data-animate="fade-up"] {
+    animation: fadeUp 700ms var(--transition-slow) forwards;
+    animation-delay: calc(var(--delay, 0) * 1ms);
+}
+
+[data-animate="fade-in"] {
+    animation: fadeIn 700ms ease forwards;
+    animation-delay: calc(var(--delay, 0) * 1ms);
+}
+
+/* Ensure elements with data-delay use the attribute via JS or CSS variable */
+[data-delay] {
+    --delay: attr(data-delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-animate] {
+        opacity: 1;
+        animation: none;
+    }
+}

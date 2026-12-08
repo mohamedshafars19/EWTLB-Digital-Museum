@@ -1,0 +1,51 @@
+/* ==========================================================================
+   COMPONENT-LEVEL REFINEMENTS
+   ========================================================================== */
+
+/* Buttons already defined in base.css; here: focus and disabled states */
+.btn:focus-visible,
+.filter-btn:focus-visible,
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
+.dialog-close:focus-visible {
+    outline: 3px solid var(--color-accent-strong);
+    outline-offset: 3px;
+}
+
+/* Artifact placeholder SVGs should not stretch text */
+.artifact-media--placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Dialog placeholder */
+.dialog-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 260px;
+    background: var(--color-bg);
+}
+
+.dialog-placeholder svg {
+    width: min(80%, 400px);
+    height: auto;
+}
+
+/* Keep hidden utility */
+[hidden] {
+    display: none !important;
+}
+
+/* Smooth theme change for surfaces */
+body,
+.site-header,
+.artifact-card,
+.civilization-card,
+.exhibition-card,
+.story-card,
+.about-aside,
+.artifact-dialog {
+    transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}

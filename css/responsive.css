@@ -1,0 +1,292 @@
+/* ==========================================================================
+   MOBILE-FIRST PROGRESSIVE ENHANCEMENTS
+   ========================================================================== */
+
+/* ---------- 480px ---------- */
+@media (min-width: 480px) {
+    :root {
+        --header-height: 76px;
+    }
+
+    .hero-badge {
+        align-items: center;
+    }
+
+    .archive-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    }
+}
+
+/* ---------- 768px ---------- */
+@media (min-width: 768px) {
+    .primary-nav {
+        display: block;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .header-inner {
+        gap: var(--space-6);
+    }
+
+    .nav-list {
+        gap: var(--space-6);
+    }
+
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: clamp(var(--space-8), 4vw, var(--space-16));
+    }
+
+    .hero-image-frame {
+        aspect-ratio: 3 / 4;
+    }
+
+    .exhibition-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "primary primary"
+            "card1 card2"
+            "card3 card4";
+    }
+
+    .exhibition-card--primary {
+        grid-area: primary;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        grid-template-rows: 1fr;
+    }
+
+    .exhibition-card--primary .exhibition-media {
+        aspect-ratio: auto;
+        height: 100%;
+    }
+
+    .exhibition-card:nth-child(2) {
+        grid-area: card1;
+    }
+
+    .exhibition-card:nth-child(3) {
+        grid-area: card2;
+    }
+
+    .exhibition-card:nth-child(4) {
+        grid-area: card3;
+    }
+
+    .exhibition-card:nth-child(2),
+    .exhibition-card:nth-child(3),
+    .exhibition-card:nth-child(4) {
+        grid-template-rows: auto 1fr;
+    }
+
+    .civilization-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+
+    .stories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-card:first-child {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        grid-template-rows: 1fr;
+    }
+
+    .story-card:first-child .story-media {
+        aspect-ratio: auto;
+        height: 100%;
+    }
+
+    .about-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr) minmax(0, 0.8fr);
+        gap: var(--space-8);
+    }
+
+    .footer-bottom {
+        margin-top: var(--space-12);
+    }
+
+    .dialog-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .dialog-media {
+        min-height: 100%;
+    }
+}
+
+/* ---------- 1024px ---------- */
+@media (min-width: 1024px) {
+    .hero {
+        padding-block: clamp(var(--space-12), 6vw, var(--space-20));
+    }
+
+    .hero-title {
+        max-width: 11ch;
+    }
+
+    .exhibition-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+            "primary primary card1"
+            "primary primary card2"
+            "card3 card3 card3";
+    }
+
+    .exhibition-card:nth-child(2) {
+        grid-area: card1;
+    }
+
+    .exhibition-card:nth-child(3) {
+        grid-area: card2;
+    }
+
+    .exhibition-card:nth-child(4) {
+        grid-area: card3;
+    }
+
+    .exhibition-card--primary {
+        grid-area: primary;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .exhibition-card--primary .exhibition-body {
+        justify-content: center;
+    }
+
+    .stories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .story-card:first-child {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .story-card:first-child .story-media {
+        aspect-ratio: 16 / 9;
+        height: auto;
+    }
+
+    .timeline {
+        max-width: 100%;
+    }
+
+    .timeline::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr 48px 1fr;
+        gap: 0;
+        align-items: start;
+        padding-block: var(--space-8);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+        grid-column: 1;
+        text-align: right;
+        padding-right: var(--space-6);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-marker {
+        grid-column: 2;
+        justify-self: center;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+        grid-column: 3;
+        padding-left: var(--space-6);
+    }
+
+    .timeline-item:nth-child(even) .timeline-marker {
+        grid-column: 2;
+        justify-self: center;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+        grid-row: 1;
+    }
+
+    .timeline-item:nth-child(even) .timeline-marker {
+        grid-row: 1;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-marker {
+        grid-row: 1;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+        grid-row: 1;
+    }
+}
+
+/* ---------- 1440px ---------- */
+@media (min-width: 1440px) {
+    :root {
+        --container-gutter: 3.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(3.5rem, 4vw, 5.5rem);
+    }
+
+    .archive-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ---------- 1920px ---------- */
+@media (min-width: 1920px) {
+    :root {
+        --container-width: 1680px;
+    }
+}
+
+/* ==========================================================================
+   MOBILE NAVIGATION — uses Flexbox column
+   ========================================================================== */
+@media (max-width: 767px) {
+    .primary-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        padding: var(--space-4) var(--container-gutter);
+        box-shadow: var(--shadow-md);
+    }
+
+    .primary-nav.is-open {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding-block: var(--space-3);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-link:last-child {
+        border-bottom: 0;
+    }
+}

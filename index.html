@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="EWTLB — Explore Worlds Through Lost Beauty. A conceptual digital museum of civilizations, artifacts, and stories preserved through time.">
+    <meta name="theme-color" content="#F7F5F0">
+    <title>EWTLB — Explore Worlds Through Lost Beauty</title>
+
+    <!-- Prevent theme flash: apply stored/system theme before CSS renders -->
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('ewtlb-theme');
+                var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = stored || (systemDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) { /* no-op */ }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- ========== HEADER / NAVIGATION ========== -->
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="EWTLB — Explore Worlds Through Lost Beauty, home">
+                <svg class="brand-mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false">
+                    <rect x="4" y="4" width="40" height="40" rx="10" fill="none" stroke="currentColor"
+                        stroke-width="2.5" />
+                    <path d="M14 32V16h20M14 24h14M14 32h20" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <circle cx="34" cy="16" r="3.5" fill="var(--color-accent)" />
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">EWTLB</span>
+                    <span class="brand-tagline">Explore Worlds Through Lost Beauty</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
+                aria-label="Open navigation menu">
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+            </button>
+
+            <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#discover" class="nav-link">Discover</a></li>
+                    <li><a href="#collections" class="nav-link">Collections</a></li>
+                    <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme"
+                aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 8.5 8.5 0 1 0 21 14.5Z" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ========== 01 · MUSEUM ENTRANCE / HERO ========== -->
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+
+                <div class="hero-content" data-animate="fade-up">
+                    <p class="eyebrow">A digital museum of lost worlds</p>
+                    <h1 id="hero-title" class="hero-title">History Never <span class="accent-text">Disappears.</span>
+                    </h1>
+                    <p class="hero-description">
+                        Step beyond the present and explore the extraordinary beauty of civilizations,
+                        artifacts, and stories preserved through time.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#collections" class="btn btn-primary">Explore Collections</a>
+                        <a href="#about" class="btn btn-ghost">Discover Our Story</a>
+                    </div>
+                    <div class="hero-badge" data-animate="fade-up" data-delay="200">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linejoin="round" />
+                            <path d="M12 22V12M3 7l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        <span><strong>Featured artifact</strong> · Yuny and His Wife Renenutet · Dynasty 19, ca.
+                            1299–1290 BCE</span>
+                    </div>
+                </div>
+
+                <figure class="hero-visual" data-animate="fade-in" data-delay="100">
+                    <div class="hero-image-frame">
+                        <img src="https://images.metmuseum.org/CRDImages/eg/original/DT549.jpg"
+                            alt="Limestone painted statue group of Yuny and his wife Renenutet, Dynasty 19, ancient Egypt."
+                            width="1200" height="1600" loading="eager" decoding="async">
+                    </div>
+                    <figcaption class="hero-caption">Yuny and His Wife Renenutet · The Met · CC0</figcaption>
+                    <span class="hero-decor hero-decor--ring" aria-hidden="true"></span>
+                    <span class="hero-decor hero-decor--line" aria-hidden="true"></span>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- ========== 02 · FEATURED EXHIBITION ========== -->
+        <section class="section exhibition" id="discover" aria-labelledby="exhibition-title">
+            <div class="container">
+                <header class="section-header">
+                    <p class="eyebrow">Featured exhibition</p>
+                    <h2 id="exhibition-title" class="section-title">Fragments of Eternity</h2>
+                    <p class="section-lede">
+                        A curated crossing of materials, rituals, and human ingenuity — from the Nile
+                        to the Yellow River, and the trade routes between.
+                    </p>
+                </header>
+
+                <div class="exhibition-grid">
+                    <!-- Primary card -->
+                    <article class="exhibition-card exhibition-card--primary" data-animate="fade-up">
+                        <figure class="exhibition-media">
+                            <img src="https://images.metmuseum.org/CRDImages/eg/original/DT549.jpg"
+                                alt="Painted limestone statue group of Yuny and Renenutet seated together." width="900"
+                                height="1200" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="exhibition-body">
+                            <p class="card-kicker">Egypt · New Kingdom</p>
+                            <h3 class="card-title">Yuny and His Wife Renenutet</h3>
+                            <p class="card-meta">Dynasty 19 · ca. 1299–1290 BCE · Limestone, paint</p>
+                            <p class="card-text">
+                                A vivid portrait of an elite Egyptian couple, carved to ensure their
+                                presence in the afterlife and to receive offerings in perpetuity.
+                            </p>
+                            <a href="#archive" class="link-arrow">Explore artifact <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- Supporting cards -->
+                    <article class="exhibition-card" data-animate="fade-up" data-delay="80">
+                        <figure class="exhibition-media">
+                            <img src="https://images.metmuseum.org/CRDImages/gr/original/DP337237.jpg"
+                                alt="Marble portrait head of the Roman co-emperor Lucius Verus." width="800"
+                                height="1000" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="exhibition-body">
+                            <p class="card-kicker">Roman Empire</p>
+                            <h3 class="card-title">Lucius Verus</h3>
+                            <p class="card-meta">161–169 CE · Marble</p>
+                            <p class="card-text">An imperial likeness shaped by Antonine portraiture.</p>
+                            <a href="#archive" class="link-arrow">Explore artifact <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="exhibition-card" data-animate="fade-up" data-delay="160">
+                        <figure class="exhibition-media">
+                            <img src="https://images.metmuseum.org/CRDImages/as/original/DP164952.jpg"
+                                alt="Bronze ritual wine container, zun, from Shang dynasty China." width="800"
+                                height="1000" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="exhibition-body">
+                            <p class="card-kicker">Ancient China</p>
+                            <h3 class="card-title">Wine Container (Zun)</h3>
+                            <p class="card-meta">Shang dynasty · 13th century BCE · Bronze</p>
+                            <p class="card-text">Ritual bronze casting at the height of Shang craftsmanship.</p>
+                            <a href="#archive" class="link-arrow">Explore artifact <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="exhibition-card" data-animate="fade-up" data-delay="240">
+                        <figure class="exhibition-media">
+                            <img src="https://openaccess-cdn.clevelandart.org/1973.161/1973.161_web.jpg"
+                                alt="Steatite Indus Valley seal showing a one-horned animal and undeciphered inscription."
+                                width="800" height="800" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="exhibition-body">
+                            <p class="card-kicker">Indus Valley</p>
+                            <h3 class="card-title">Seal with Unicorn</h3>
+                            <p class="card-meta">c. 2000 BCE · Steatite</p>
+                            <p class="card-text">A small object that once carried identity, trade, and belief.</p>
+                            <a href="#archive" class="link-arrow">Explore artifact <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 03 · EXPLORE CIVILIZATIONS ========== -->
+        <section class="section civilizations" id="collections" aria-labelledby="civilizations-title">
+            <div class="container">
+                <header class="section-header">
+                    <p class="eyebrow">Explore civilizations</p>
+                    <h2 id="civilizations-title" class="section-title">Worlds That Shaped Us</h2>
+                    <p class="section-lede">
+                        Five collections, five ways of being human. Each world is approached through
+                        objects, materials, and the stories they still carry.
+                    </p>
+                </header>
+
+                <div class="civilization-grid">
+                    <article class="civilization-card" data-animate="fade-up">
+                        <div class="civilization-media">
+                            <img src="https://images.metmuseum.org/CRDImages/eg/original/DT549.jpg"
+                                alt="Egyptian painted limestone couple statue from Dynasty 19." width="800" height="600"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="civilization-body">
+                            <h3>Ancient Egypt</h3>
+                            <p>Memory, afterlife, and the monumental imagination along the Nile.</p>
+                            <a href="#archive" class="btn btn-small">Explore collection</a>
+                        </div>
+                    </article>
+
+                    <article class="civilization-card" data-animate="fade-up" data-delay="80">
+                        <div class="civilization-media">
+                            <img src="https://images.metmuseum.org/CRDImages/gr/original/DP337237.jpg"
+                                alt="Roman marble portrait of Emperor Lucius Verus." width="800" height="600"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="civilization-body">
+                            <h3>Roman Empire</h3>
+                            <p>Portraiture, engineering, and the visual language of power.</p>
+                            <a href="#archive" class="btn btn-small">Explore collection</a>
+                        </div>
+                    </article>
+
+                    <article class="civilization-card" data-animate="fade-up" data-delay="160">
+                        <div class="civilization-media">
+                            <img src="https://images.metmuseum.org/CRDImages/gr/original/DP145973.jpg"
+                                alt="Greek terracotta amphora with painted decoration." width="800" height="600"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="civilization-body">
+                            <h3>Ancient Greece</h3>
+                            <p>Vessels, myth, and the everyday poetry of the classical world.</p>
+                            <a href="#archive" class="btn btn-small">Explore collection</a>
+                        </div>
+                    </article>
+
+                    <article class="civilization-card" data-animate="fade-up" data-delay="240">
+                        <div class="civilization-media">
+                            <img src="https://openaccess-cdn.clevelandart.org/1973.161/1973.161_web.jpg"
+                                alt="Indus Valley steatite seal with a unicorn-like animal." width="800" height="600"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="civilization-body">
+                            <h3>Indus Valley</h3>
+                            <p>Seals, cities, and one of the world’s earliest urban experiments.</p>
+                            <a href="#archive" class="btn btn-small">Explore collection</a>
+                        </div>
+                    </article>
+
+                    <article class="civilization-card" data-animate="fade-up" data-delay="320">
+                        <div class="civilization-media">
+                            <img src="https://images.metmuseum.org/CRDImages/as/original/DP164952.jpg"
+                                alt="Chinese Shang dynasty bronze ritual wine vessel." width="800" height="600"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="civilization-body">
+                            <h3>Ancient China</h3>
+                            <p>Ritual bronzes, dynastic order, and the art of transformation.</p>
+                            <a href="#archive" class="btn btn-small">Explore collection</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 04 · ARTIFACT ARCHIVE ========== -->
+        <section class="section archive" id="archive" aria-labelledby="archive-title">
+            <div class="container">
+                <header class="section-header">
+                    <p class="eyebrow">Artifact archive</p>
+                    <h2 id="archive-title" class="section-title">The Artifact Archive</h2>
+                    <p class="section-lede">
+                        Browse a selection of objects from different worlds. Filter by civilization,
+                        then open any card for a closer look.
+                    </p>
+                </header>
+
+                <div class="filter-bar" role="group" aria-label="Filter artifacts by civilization">
+                    <button class="filter-btn is-active" type="button" data-filter="all"
+                        aria-pressed="true">All</button>
+                    <button class="filter-btn" type="button" data-filter="egypt" aria-pressed="false">Egypt</button>
+                    <button class="filter-btn" type="button" data-filter="rome" aria-pressed="false">Rome</button>
+                    <button class="filter-btn" type="button" data-filter="greece" aria-pressed="false">Greece</button>
+                    <button class="filter-btn" type="button" data-filter="indus" aria-pressed="false">Indus
+                        Valley</button>
+                    <button class="filter-btn" type="button" data-filter="china" aria-pressed="false">China</button>
+                    <button class="filter-btn" type="button" data-filter="mesopotamia"
+                        aria-pressed="false">Mesopotamia</button>
+                    <button class="filter-btn" type="button" data-filter="maya" aria-pressed="false">Maya</button>
+                </div>
+
+                <div class="archive-grid" id="archive-grid">
+
+                    <article class="artifact-card" data-category="egypt" data-animate="fade-up">
+                        <figure class="artifact-media">
+                            <img src="https://images.metmuseum.org/CRDImages/eg/original/DT549.jpg"
+                                alt="Yuny and His Wife Renenutet, painted limestone statue group." width="600"
+                                height="750" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Ancient Egypt</p>
+                            <h3 class="artifact-name">Yuny and His Wife Renenutet</h3>
+                            <p class="artifact-period">Dynasty 19 · ca. 1299–1290 BCE</p>
+                            <button class="btn btn-small view-details" data-artifact="yuny"
+                                data-title="Yuny and His Wife Renenutet" data-civ="Ancient Egypt"
+                                data-period="Dynasty 19, ca. 1299–1290 BCE"
+                                data-image="https://images.metmuseum.org/CRDImages/eg/original/DT549.jpg"
+                                data-description="This painted limestone group shows Yuny, a chief scribe and priest, seated beside his wife Renenutet. The couple’s serene expressions and detailed garments were intended to secure their place in the afterlife and to receive offerings. The work is a celebrated example of Ramesside private sculpture."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="rome" data-animate="fade-up" data-delay="40">
+                        <figure class="artifact-media">
+                            <img src="https://images.metmuseum.org/CRDImages/gr/original/DP337237.jpg"
+                                alt="Marble portrait head of Emperor Lucius Verus." width="600" height="750"
+                                loading="lazy" decoding="async">
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Roman Empire</p>
+                            <h3 class="artifact-name">Lucius Verus</h3>
+                            <p class="artifact-period">161–169 CE</p>
+                            <button class="btn btn-small view-details" data-artifact="verus"
+                                data-title="Marble Portrait of Lucius Verus" data-civ="Roman Empire"
+                                data-period="161–169 CE"
+                                data-image="https://images.metmuseum.org/CRDImages/gr/original/DP337237.jpg"
+                                data-description="This fragmentary marble head comes from an over-life-sized portrait of Lucius Verus, co-emperor with Marcus Aurelius. The deeply drilled hair and polished skin reflect Antonine taste and the imperial image’s carefully constructed authority."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="greece" data-animate="fade-up" data-delay="80">
+                        <figure class="artifact-media">
+                            <img src="https://images.metmuseum.org/CRDImages/gr/original/DP145973.jpg"
+                                alt="Greek terracotta amphora with painted figures." width="600" height="750"
+                                loading="lazy" decoding="async">
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Ancient Greece</p>
+                            <h3 class="artifact-name">Terracotta Amphora</h3>
+                            <p class="artifact-period">4th century BCE</p>
+                            <button class="btn btn-small view-details" data-artifact="amphora"
+                                data-title="Terracotta Amphora (Jar)" data-civ="Ancient Greece"
+                                data-period="4th century BCE"
+                                data-image="https://images.metmuseum.org/CRDImages/gr/original/DP145973.jpg"
+                                data-description="A South Italian amphora whose painted decoration would have accompanied wine, oil, or other goods. Greek vessels like this one circulated widely and carried images and stories across the Mediterranean."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="indus" data-animate="fade-up" data-delay="120">
+                        <figure class="artifact-media">
+                            <img src="https://openaccess-cdn.clevelandart.org/1973.161/1973.161_web.jpg"
+                                alt="Indus Valley steatite seal with unicorn and inscription." width="600" height="600"
+                                loading="lazy" decoding="async">
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Indus Valley</p>
+                            <h3 class="artifact-name">Seal with Unicorn</h3>
+                            <p class="artifact-period">c. 2000 BCE</p>
+                            <button class="btn btn-small view-details" data-artifact="seal"
+                                data-title="Seal with Unicorn and Inscription" data-civ="Indus Valley Civilization"
+                                data-period="c. 2000 BCE"
+                                data-image="https://openaccess-cdn.clevelandart.org/1973.161/1973.161_web.jpg"
+                                data-description="Small stone seals such as this were probably used to identify merchandise or property. The animal with a single visible horn and the undeciphered script are hallmarks of Indus Valley visual culture. The inscription remains unread."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="china" data-animate="fade-up" data-delay="160">
+                        <figure class="artifact-media">
+                            <img src="https://images.metmuseum.org/CRDImages/as/original/DP164952.jpg"
+                                alt="Shang dynasty bronze ritual wine container, zun." width="600" height="750"
+                                loading="lazy" decoding="async">
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Ancient China</p>
+                            <h3 class="artifact-name">Wine Container (Zun)</h3>
+                            <p class="artifact-period">Shang dynasty · 13th century BCE</p>
+                            <button class="btn btn-small view-details" data-artifact="zun"
+                                data-title="Wine Container (Zun)" data-civ="Ancient China"
+                                data-period="Shang dynasty, 13th century BCE"
+                                data-image="https://images.metmuseum.org/CRDImages/as/original/DP164952.jpg"
+                                data-description="This bronze ritual vessel was used in ceremonies of the Shang dynasty. Its cast decoration and precise form demonstrate the technical mastery of early Chinese metalworkers, for whom bronze vessels were central to ancestral ritual and political authority."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="mesopotamia" data-animate="fade-up" data-delay="200">
+                        <figure class="artifact-media artifact-media--placeholder">
+                            <svg viewBox="0 0 400 400" role="img"
+                                aria-label="Stylized illustration of a cuneiform tablet">
+                                <rect width="400" height="400" fill="var(--color-surface)" />
+                                <rect x="80" y="70" width="240" height="260" rx="18" fill="var(--color-border)"
+                                    opacity="0.45" />
+                                <path d="M120 120h160M120 150h140M120 180h160M120 210h110M120 240h150M120 270h90"
+                                    stroke="var(--color-muted)" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+                                <circle cx="300" cy="310" r="16" fill="var(--color-accent)" opacity="0.7" />
+                            </svg>
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Mesopotamia</p>
+                            <h3 class="artifact-name">Cuneiform Tablet</h3>
+                            <p class="artifact-period">Approx. 2nd–1st millennium BCE</p>
+                            <button class="btn btn-small view-details" data-artifact="tablet"
+                                data-title="Cuneiform Tablet" data-civ="Ancient Mesopotamia"
+                                data-period="Approx. 2nd–1st millennium BCE" data-image=""
+                                data-description="Clay tablets inscribed with wedge-shaped cuneiform signs recorded administrative, literary, and scientific knowledge in ancient Mesopotamia. This illustration stands in for a specific tablet; the exact provenance and date are intentionally omitted because this entry is a general representation."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="maya" data-animate="fade-up" data-delay="240">
+                        <figure class="artifact-media artifact-media--placeholder">
+                            <svg viewBox="0 0 400 400" role="img"
+                                aria-label="Stylized illustration of a Maya cylindrical vessel">
+                                <rect width="400" height="400" fill="var(--color-surface)" />
+                                <rect x="120" y="60" width="160" height="280" rx="30" fill="var(--color-border)"
+                                    opacity="0.45" />
+                                <path d="M150 110h100M150 150h80M150 190h100M150 230h60M150 270h90"
+                                    stroke="var(--color-muted)" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+                                <path d="M150 90c20 30 60 30 80 0" fill="none" stroke="var(--color-accent)"
+                                    stroke-width="5" stroke-linecap="round" />
+                            </svg>
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Maya</p>
+                            <h3 class="artifact-name">Cylindrical Vessel</h3>
+                            <p class="artifact-period">Approx. 600–900 CE</p>
+                            <button class="btn btn-small view-details" data-artifact="maya-vessel"
+                                data-title="Maya Cylindrical Vessel" data-civ="Maya Civilization"
+                                data-period="Approx. 600–900 CE" data-image=""
+                                data-description="Maya cylindrical vessels were often painted with hieroglyphic texts and courtly or mythological scenes. They served as drinking cups for cacao and as objects of elite display. This illustration is a general representation; no specific museum object is claimed."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                    <article class="artifact-card" data-category="china" data-animate="fade-up" data-delay="280">
+                        <figure class="artifact-media artifact-media--placeholder">
+                            <svg viewBox="0 0 400 400" role="img"
+                                aria-label="Stylized illustration of a Jomon dogū figurine">
+                                <rect width="400" height="400" fill="var(--color-surface)" />
+                                <ellipse cx="200" cy="310" rx="80" ry="24" fill="var(--color-border)" opacity="0.6" />
+                                <path
+                                    d="M200 90c-50 0-80 40-80 100 0 40 20 70 50 90l30 20 30-20c30-20 50-50 50-90 0-60-30-100-80-100Z"
+                                    fill="var(--color-border)" opacity="0.5" />
+                                <circle cx="175" cy="160" r="12" fill="var(--color-muted)" opacity="0.7" />
+                                <circle cx="225" cy="160" r="12" fill="var(--color-muted)" opacity="0.7" />
+                                <path d="M180 220c15 20 25 20 40 0" fill="none" stroke="var(--color-accent)"
+                                    stroke-width="6" stroke-linecap="round" />
+                            </svg>
+                        </figure>
+                        <div class="artifact-body">
+                            <p class="artifact-civ">Japan</p>
+                            <h3 class="artifact-name">Jōmon Dogū Figurine</h3>
+                            <p class="artifact-period">Approx. 1000–400 BCE</p>
+                            <button class="btn btn-small view-details" data-artifact="dogu"
+                                data-title="Jōmon Dogū Figurine" data-civ="Jōmon Period, Japan"
+                                data-period="Approx. 1000–400 BCE" data-image=""
+                                data-description="Dogū are small clay figurines made during Japan’s Jōmon period. Their function is still debated, but they are often associated with ritual, fertility, or protective practices. This illustration is a general representation rather than a specific archaeological object."
+                                aria-haspopup="dialog">View details</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 05 · TIMELINE ========== -->
+        <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+            <div class="container">
+                <header class="section-header">
+                    <p class="eyebrow">Through the ages</p>
+                    <h2 id="timeline-title" class="section-title">Through the Ages</h2>
+                    <p class="section-lede">
+                        A sequence of widely accepted milestones, presented as a starting point
+                        rather than a complete history.
+                    </p>
+                </header>
+
+                <ol class="timeline" aria-label="Historical timeline">
+                    <li class="timeline-item" data-animate="fade-up">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-date">c. 2600–1900 BCE</p>
+                            <h3>Indus Valley urbanism</h3>
+                            <p>Planned cities such as Mohenjo-daro and Harappa flourish in the Indus region.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item" data-animate="fade-up" data-delay="80">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-date">c. 1600–1046 BCE</p>
+                            <h3>Shang dynasty</h3>
+                            <p>Ritual bronze casting and early writing develop in the Yellow River valley.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item" data-animate="fade-up" data-delay="160">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-date">c. 800–146 BCE</p>
+                            <h3>Classical Greece</h3>
+                            <p>City-states, philosophy, theatre, and the visual arts shape a lasting classical
+                                tradition.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item" data-animate="fade-up" data-delay="240">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-date">27 BCE–476 CE</p>
+                            <h3>Roman Empire</h3>
+                            <p>Rome’s imperial system connects the Mediterranean and leaves a deep legal and
+                                architectural legacy.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item" data-animate="fade-up" data-delay="320">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <p class="timeline-date">c. 250–900 CE</p>
+                            <h3>Classic Maya</h3>
+                            <p>Maya city-states develop monumental architecture, calendrical science, and hieroglyphic
+                                writing.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ========== 06 · CURATOR'S STORIES ========== -->
+        <section class="section stories" id="stories" aria-labelledby="stories-title">
+            <div class="container">
+                <header class="section-header">
+                    <p class="eyebrow">Curator’s stories</p>
+                    <h2 id="stories-title" class="section-title">Stories Behind the Artifacts</h2>
+                </header>
+
+                <div class="stories-grid">
+                    <article class="story-card" data-animate="fade-up">
+                        <figure class="story-media">
+                            <img src="https://images.metmuseum.org/CRDImages/eg/original/DT549.jpg"
+                                alt="Yuny and Renenutet statue group, a window into elite Egyptian afterlife beliefs."
+                                width="800" height="600" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="story-body">
+                            <p class="card-kicker">Egypt</p>
+                            <h3>A Couple for Eternity</h3>
+                            <p>How a single statue group reveals Egyptian ideas about memory, offering, and the
+                                afterlife.</p>
+                            <a href="#archive" class="link-arrow">Read more <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="story-card" data-animate="fade-up" data-delay="80">
+                        <figure class="story-media">
+                            <img src="https://images.metmuseum.org/CRDImages/as/original/DP164952.jpg"
+                                alt="Shang bronze zun vessel, illustrating ritual and technical mastery." width="800"
+                                height="600" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="story-body">
+                            <p class="card-kicker">China</p>
+                            <h3>Bronze and Ancestral Power</h3>
+                            <p>Why Shang ritual vessels were more than containers — they were statements of order.</p>
+                            <a href="#archive" class="link-arrow">Read more <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="story-card" data-animate="fade-up" data-delay="160">
+                        <figure class="story-media">
+                            <img src="https://openaccess-cdn.clevelandart.org/1973.161/1973.161_web.jpg"
+                                alt="Indus Valley seal, a small object with a still-undeciphered script." width="800"
+                                height="600" loading="lazy" decoding="async">
+                        </figure>
+                        <div class="story-body">
+                            <p class="card-kicker">Indus Valley</p>
+                            <h3>The Seal and the Unread Script</h3>
+                            <p>A tiny stone object opens a window onto trade, identity, and a writing system we still
+                                cannot read.</p>
+                            <a href="#archive" class="link-arrow">Read more <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 07 · ABOUT ========== -->
+        <section class="section about" id="about" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div class="about-copy" data-animate="fade-up">
+                    <p class="eyebrow">About EWTLB</p>
+                    <h2 id="about-title" class="section-title">Preserving Stories. Inspiring Curiosity.</h2>
+                    <p>
+                        EWTLB — Explore Worlds Through Lost Beauty — is a conceptual educational
+                        digital museum. It presents historical collections through an interactive
+                        web experience designed to encourage curiosity about the civilizations,
+                        materials, and ideas that have shaped our world.
+                    </p>
+                    <p>
+                        EWTLB is not an official museum, does not own artifacts, and does not
+                        operate physical exhibitions. Images are sourced from open-access
+                        collections and are credited in the project’s asset documentation.
+                    </p>
+                </div>
+
+                <aside class="about-aside" data-animate="fade-in" data-delay="100">
+                    <div class="about-stat">
+                        <span class="about-stat-number">8</span>
+                        <span class="about-stat-label">artifacts in the archive</span>
+                    </div>
+                    <div class="about-stat">
+                        <span class="about-stat-number">5</span>
+                        <span class="about-stat-label">civilization collections</span>
+                    </div>
+                    <div class="about-stat">
+                        <span class="about-stat-number">1</span>
+                        <span class="about-stat-label">continuous timeline</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+                <a href="#top" class="brand" aria-label="EWTLB home">
+                    <svg class="brand-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"
+                        focusable="false">
+                        <rect x="4" y="4" width="40" height="40" rx="10" fill="none" stroke="currentColor"
+                            stroke-width="2.5" />
+                        <path d="M14 32V16h20M14 24h14M14 32h20" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" />
+                        <circle cx="34" cy="16" r="3.5" fill="var(--color-accent)" />
+                    </svg>
+                    <span class="brand-text">
+                        <span class="brand-name">EWTLB</span>
+                        <span class="brand-tagline">History Never Disappears.</span>
+                    </span>
+                </a>
+                <p class="footer-description">
+                    A conceptual digital museum exploring civilizations, artifacts, and the
+                    stories that connect them.
+                </p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#discover">Discover</a></li>
+                    <li><a href="#collections">Collections</a></li>
+                    <li><a href="#archive">Artifact Archive</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-credits">
+                <h3>Image credits</h3>
+                <p>
+                    Artifact images are from The Metropolitan Museum of Art Open Access
+                    (CC0) and the Cleveland Museum of Art Open Access (CC0). Full credits
+                    and source links are in <code>ASSET_CREDITS.md</code>.
+                </p>
+                <p class="footer-copyright">
+                    © <span id="footer-year"></span> EWTLB. Original website code and branding.
+                    Historical artifacts belong to their respective institutions.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+            <a href="#top" class="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+
+    <!-- ========== ARTIFACT DIALOG ========== -->
+    <dialog class="artifact-dialog" id="artifact-dialog" aria-labelledby="dialog-title"
+        aria-describedby="dialog-description">
+        <div class="dialog-inner">
+            <button class="dialog-close" id="dialog-close" type="button" aria-label="Close artifact details">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <div class="dialog-media">
+                <img id="dialog-image" src="" alt="">
+                <div class="dialog-placeholder" id="dialog-placeholder" hidden>
+                    <svg viewBox="0 0 400 300" role="img" aria-label="Illustrated placeholder for artifact">
+                        <rect width="400" height="300" fill="var(--color-surface)" />
+                        <rect x="100" y="60" width="200" height="180" rx="20" fill="var(--color-border)"
+                            opacity="0.5" />
+                        <circle cx="200" cy="150" r="40" fill="var(--color-accent)" opacity="0.5" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="dialog-content">
+                <p class="eyebrow" id="dialog-civ"></p>
+                <h2 id="dialog-title"></h2>
+                <p class="dialog-period" id="dialog-period"></p>
+                <p id="dialog-description"></p>
+                <p class="dialog-note" id="dialog-note"></p>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
